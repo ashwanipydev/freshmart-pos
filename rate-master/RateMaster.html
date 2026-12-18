@@ -206,9 +206,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <p id="rate-form-error" role="alert" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-light-error bg-light-error-container px-gutter-md py-gutter-xs rounded">
         Select an item, enter a price above 0, and choose an effective date.
       </p>
+      <label id="item-picker-wrap" class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Select Item</span>
+        <select id="r-item-picker" class="min-h-[44px] px-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"></select>
+      </label>
       <label class="flex flex-col gap-gutter-xs">
-        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Item</span>
-        <select id="r-name" class="min-h-[44px] px-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"></select>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Item Name</span>
+        <input id="r-name" type="text" readonly class="min-h-[44px] px-gutter-md rounded border border-light-outline-variant bg-light-surface-container text-body-md text-light-on-surface-variant">
       </label>
       <div class="grid grid-cols-2 gap-gutter-sm">
         <label class="flex flex-col gap-gutter-xs">
@@ -216,13 +220,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <input id="r-price" type="number" step="0.5" min="0" placeholder="95.00" class="min-h-[44px] px-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
         </label>
         <label class="flex flex-col gap-gutter-xs">
-          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Weight Unit</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Weight</span>
           <select id="r-unit" class="min-h-[44px] px-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-            <option value="kg">kg</option>
-            <option value="g">g</option>
-            <option value="L">L</option>
-            <option value="ml">ml</option>
-            <option value="pcs">pcs</option>
           </select>
         </label>
       </div>
@@ -272,15 +271,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script>
     (function () {
       const DEFAULT_RATES = [
-        { name: 'Basmati Rice — Standard', price: 95, unit: 'kg', date: '2026-12-01', status: 'Active' },
-        { name: 'Wheat Flour — Chakki', price: 48, unit: 'kg', date: '2026-12-05', status: 'Active' },
-        { name: 'Sugar — Crystal', price: 44, unit: 'kg', date: '2026-12-01', status: 'Active' },
-        { name: 'Fresh Vegetables — Potato', price: 32, unit: 'kg', date: '2026-12-18', status: 'Active' },
-        { name: 'Fresh Vegetables — Onion', price: 38, unit: 'kg', date: '2026-12-18', status: 'Active' },
-        { name: 'Fresh Vegetables — Tomato', price: 42, unit: 'kg', date: '2026-12-18', status: 'Active' },
-        { name: 'Full Cream Milk', price: 56, unit: 'L', date: '2026-12-01', status: 'Active' },
-        { name: 'Sunflower Cooking Oil', price: 155, unit: 'L', date: '2026-12-10', status: 'Active' },
-        { name: 'Toor Dal (Pulses)', price: 148, unit: 'kg', date: '2026-12-12', status: 'Active' }
+        { itemId: 'ITM-103', name: 'Sugar', weightId: 'WT-100', unit: '100g', price: 5, date: '2026-12-18', status: 'Active' },
+        { itemId: 'ITM-103', name: 'Sugar', weightId: 'WT-500', unit: '500g', price: 25, date: '2026-12-18', status: 'Active' },
+        { itemId: 'ITM-103', name: 'Sugar', weightId: 'WT-1KG', unit: '1kg', price: 50, date: '2026-12-18', status: 'Active' },
+        { itemId: 'ITM-101', name: 'Basmati Rice', weightId: 'WT-500', unit: '500g', price: 35, date: '2026-12-18', status: 'Active' },
+        { itemId: 'ITM-101', name: 'Basmati Rice', weightId: 'WT-1KG', unit: '1kg', price: 70, date: '2026-12-18', status: 'Active' }
       ];
 
       let rates = DEFAULT_RATES;
@@ -299,7 +294,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const formError = document.getElementById('rate-form-error');
 
       function populateItemOptions(selectedName, selectedUnit) {
-        const itemSelect = document.getElementById('r-name');
+        const itemPicker = document.getElementById('r-item-picker');
+        const itemName = document.getElementById('r-name');
         let items = [];
         try {
           const storedItems = JSON.parse(localStorage.getItem('fm_items') || 'null');
@@ -309,47 +305,54 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         } catch (e) {}
 
         if (items.length === 0) items = [
-          { name: 'Basmati Rice', unit: 'kg' }, { name: 'Wheat Flour', unit: 'kg' },
-          { name: 'Sugar', unit: 'kg' }, { name: 'Potato', unit: 'kg' },
-          { name: 'Onion', unit: 'kg' }, { name: 'Tomato', unit: 'kg' },
-          { name: 'Milk', unit: 'L' }, { name: 'Cooking Oil', unit: 'L' },
-          { name: 'Toor Dal (Pulses)', unit: 'kg' }
+          { id: 'ITM-101', name: 'Basmati Rice' }, { id: 'ITM-102', name: 'Wheat Flour' },
+          { id: 'ITM-103', name: 'Sugar' }, { id: 'ITM-104', name: 'Potato' },
+          { id: 'ITM-105', name: 'Onion' }, { id: 'ITM-106', name: 'Tomato' },
+          { id: 'ITM-107', name: 'Milk' }, { id: 'ITM-108', name: 'Cooking Oil' },
+          { id: 'ITM-109', name: 'Toor Dal (Pulses)' }
         ];
 
-        itemSelect.innerHTML = items.map(item =>
-          `<option value="${item.name}">${item.name}</option>`
+        itemPicker.innerHTML = items.map(item =>
+          `<option value="${item.id}">${item.name}</option>`
         ).join('');
-        if (selectedName) itemSelect.value = selectedName;
-
-        const selectedItem = items.find(item => item.name === itemSelect.value);
-        const unitSelect = document.getElementById('r-unit');
-        if (selectedItem && selectedItem.unit) {
-          unitSelect.innerHTML = `<option value="${selectedItem.unit}">${selectedItem.unit}</option>`;
-        } else if (selectedUnit) {
-          unitSelect.innerHTML = `<option value="${selectedUnit}">${selectedUnit}</option>`;
+        if (selectedName) {
+          const matched = items.find(item => item.name === selectedName);
+          if (matched) itemPicker.value = matched.id;
         }
+        const chosen = items.find(item => item.id === itemPicker.value) || items[0];
+        itemName.value = chosen ? chosen.name : '';
 
-        itemSelect.onchange = () => {
-          const nextItem = items.find(item => item.name === itemSelect.value);
-          if (nextItem && nextItem.unit) {
-            unitSelect.innerHTML = `<option value="${nextItem.unit}">${nextItem.unit}</option>`;
-          }
+        itemPicker.onchange = () => {
+          const nextItem = items.find(item => item.id === itemPicker.value);
+          itemName.value = nextItem ? nextItem.name : '';
         };
+
+        populateWeightOptions(selectedUnit);
+      }
+
+      function populateWeightOptions(selectedUnit) {
+        const unitSelect = document.getElementById('r-unit');
+        let weights = [];
+        try {
+          const storedWeights = JSON.parse(localStorage.getItem('fm_units') || 'null');
+          if (Array.isArray(storedWeights) && storedWeights.length > 0) {
+            weights = storedWeights.filter(weight => weight.status === 'Active');
+          }
+        } catch (e) {}
+        if (weights.length === 0) weights = [
+          { id: 'WT-100', name: '100 Gram', short: '100g' },
+          { id: 'WT-250', name: '250 Gram', short: '250g' },
+          { id: 'WT-500', name: '500 Gram', short: '500g' },
+          { id: 'WT-1KG', name: '1 Kilogram', short: '1kg' }
+        ];
+        unitSelect.innerHTML = weights.map(weight =>
+          `<option value="${weight.short}" data-weight-id="${weight.id}">${weight.name} (${weight.short})</option>`
+        ).join('');
+        if (selectedUnit) unitSelect.value = selectedUnit;
       }
 
       function save() {
         try { localStorage.setItem('fm_rates', JSON.stringify(rates)); } catch (e) {}
-      }
-
-      function syncRateToItem(name, price, unit) {
-        try {
-          const storedItems = JSON.parse(localStorage.getItem('fm_items') || 'null');
-          if (!Array.isArray(storedItems)) return;
-          const updated = storedItems.map(item =>
-            item.name === name ? { ...item, rate: price, unit } : item
-          );
-          localStorage.setItem('fm_items', JSON.stringify(updated));
-        } catch (e) {}
       }
 
       function render() {
@@ -396,6 +399,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             const r = rates[editIdx];
             document.getElementById('rate-modal-title').textContent = 'Edit Rate';
             populateItemOptions(r.name, r.unit);
+            document.getElementById('item-picker-wrap').hidden = true;
             document.getElementById('r-price').value = r.price;
             document.getElementById('r-date').value = r.date;
             document.getElementById('r-status').value = r.status;
@@ -421,6 +425,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         document.getElementById('rate-form').reset();
         document.getElementById('r-date').value = '2026-12-18';
         populateItemOptions();
+        document.getElementById('item-picker-wrap').hidden = false;
         formError.hidden = true;
         rateModal.showModal();
       });
@@ -432,6 +437,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const name = document.getElementById('r-name').value.trim();
         const price = parseFloat(document.getElementById('r-price').value);
         const unit = document.getElementById('r-unit').value;
+        const unitOption = document.getElementById('r-unit').selectedOptions[0];
+        const weightId = unitOption ? unitOption.dataset.weightId : '';
+        const itemPicker = document.getElementById('r-item-picker');
+        const itemId = itemPicker.value;
         const date = document.getElementById('r-date').value;
         const status = document.getElementById('r-status').value;
         if (!name || isNaN(price) || price <= 0 || !date) {
@@ -439,11 +448,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           return;
         }
         formError.hidden = true;
-        const rec = { name, price, unit, date, status };
+        const duplicate = rates.some((rate, idx) =>
+          idx !== editIdx && rate.itemId === itemId && rate.weightId === weightId
+        );
+        if (duplicate) {
+          formError.textContent = 'This item and weight combination already has a rate.';
+          formError.hidden = false;
+          return;
+        }
+        const rec = { itemId, name, weightId, unit, price, date, status };
         if (editIdx >= 0) rates[editIdx] = rec;
         else rates.unshift(rec);
         save();
-        syncRateToItem(name, price, unit);
         render();
         rateModal.close();
       });

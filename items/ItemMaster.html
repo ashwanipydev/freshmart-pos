@@ -233,11 +233,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <option value="Staples">Staples</option>
           </select>
         </label>
-        <label class="flex flex-col gap-gutter-xs">
-          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Weight Unit</span>
-          <select id="f-unit" class="min-h-[44px] px-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-          </select>
-        </label>
         <label class="col-span-2 flex flex-col gap-gutter-xs">
           <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Description</span>
           <input id="f-desc" type="text" placeholder="Short product note" class="min-h-[44px] px-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
@@ -324,26 +319,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (Array.isArray(stored) && stored.length > 0) items = stored;
       } catch (e) {}
 
-      function populateUnitOptions(selectedUnit) {
-        const unitSelect = document.getElementById('f-unit');
-        let units = [];
-        try {
-          const storedUnits = JSON.parse(localStorage.getItem('fm_units') || 'null');
-          if (Array.isArray(storedUnits) && storedUnits.length > 0) {
-            units = storedUnits.filter(unit => unit.status === 'Active');
-          }
-        } catch (e) {}
-        if (units.length === 0) units = [
-          { name: 'Gram', short: 'g' }, { name: 'Kilogram', short: 'kg' },
-          { name: 'Millilitre', short: 'ml' }, { name: 'Litre', short: 'L' },
-          { name: 'Piece', short: 'pcs' }
-        ];
-        unitSelect.innerHTML = units.map(unit =>
-          `<option value="${unit.short}">${unit.name} (${unit.short})</option>`
-        ).join('');
-        if (selectedUnit) unitSelect.value = selectedUnit;
-      }
-
       let activeCategory = 'All';
       let editIndex = -1;
       let deleteIndex = -1;
@@ -390,7 +365,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </header>
             <div class="flex items-baseline justify-between gap-gutter-sm">
               <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">${item.desc || ''}</p>
-              <p data-design-text-token="label-md" class="font-headline text-label-md text-light-primary shrink-0">${item.unit || 'kg'}</p>
             </div>
             <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
               <button type="button" data-idx="${idx}" class="edit-btn min-h-[38px] px-gutter-md rounded bg-light-surface-container-low text-light-on-surface font-label text-label-md">Edit</button>
@@ -408,7 +382,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             document.getElementById('f-name').value = it.name;
             document.getElementById('f-code').value = it.id;
             document.getElementById('f-category').value = it.category;
-            populateUnitOptions(it.unit);
             document.getElementById('f-desc').value = it.desc || '';
             document.getElementById('f-status').value = it.status;
             formError.hidden = true;
@@ -445,7 +418,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         document.getElementById('item-modal-title').textContent = 'Add Grocery Item';
         document.getElementById('item-form').reset();
         document.getElementById('f-code').value = 'ITM-' + (101 + items.length);
-        populateUnitOptions('kg');
         formError.hidden = true;
         itemModal.showModal();
       });
@@ -457,7 +429,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const name = document.getElementById('f-name').value.trim();
         const id = document.getElementById('f-code').value.trim();
         const category = document.getElementById('f-category').value;
-        const unit = document.getElementById('f-unit').value;
         const desc = document.getElementById('f-desc').value.trim();
         const status = document.getElementById('f-status').value;
 
@@ -467,7 +438,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
         formError.hidden = true;
         const existing = editIndex >= 0 ? items[editIndex] : null;
-        const record = { id, name, category, rate: existing ? existing.rate : 0, unit, desc, status };
+        const record = { id, name, category, desc, status };
         if (editIndex >= 0) items[editIndex] = record;
         else items.unshift(record);
         saveStorage();

@@ -263,11 +263,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script>
     (function () {
       const DEFAULT_UNITS = [
-        { name: 'Gram', short: 'g', desc: 'Small weight measure for spices and loose dry goods', status: 'Active' },
-        { name: 'Kilogram', short: 'kg', desc: 'Standard weight for grains, vegetables, and pulses', status: 'Active' },
-        { name: 'Millilitre', short: 'ml', desc: 'Small liquid volume for pouches and bottles', status: 'Active' },
-        { name: 'Litre', short: 'L', desc: 'Standard liquid measure for milk and cooking oils', status: 'Active' },
-        { name: 'Piece', short: 'pcs', desc: 'Individual unit count for packaged items', status: 'Active' }
+        { id: 'WT-100', name: '100 Gram', short: '100g', desc: 'Small retail pack', status: 'Active' },
+        { id: 'WT-250', name: '250 Gram', short: '250g', desc: 'Quarter kilogram pack', status: 'Active' },
+        { id: 'WT-500', name: '500 Gram', short: '500g', desc: 'Half kilogram pack', status: 'Active' },
+        { id: 'WT-1KG', name: '1 Kilogram', short: '1kg', desc: 'Standard kilogram pack', status: 'Active' }
       ];
 
       let units = DEFAULT_UNITS;
@@ -384,7 +383,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           return;
         }
         formError.hidden = true;
-        const rec = { name, short, desc, status };
+        const duplicate = units.some((unit, idx) =>
+          idx !== editIdx && unit.short.toLowerCase() === short.toLowerCase()
+        );
+        if (duplicate) {
+          formError.textContent = 'This weight already exists.';
+          formError.hidden = false;
+          return;
+        }
+        const existingId = editIdx >= 0 ? units[editIdx].id : null;
+        const rec = {
+          id: existingId || 'WT-' + String(Date.now()).slice(-6),
+          name,
+          short,
+          desc,
+          status
+        };
         if (editIdx >= 0) units[editIdx] = rec;
         else units.push(rec);
         save();
