@@ -184,13 +184,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
 
       <div id="category-filters" class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs">
-        <button type="button" data-cat="All" class="cat-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md">All</button>
-        <button type="button" data-cat="Grains" class="cat-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">Grains</button>
-        <button type="button" data-cat="Vegetables" class="cat-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">Vegetables</button>
-        <button type="button" data-cat="Dairy" class="cat-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">Dairy</button>
-        <button type="button" data-cat="Pulses" class="cat-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">Pulses</button>
-        <button type="button" data-cat="Oils" class="cat-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">Oils</button>
-        <button type="button" data-cat="Staples" class="cat-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">Staples</button>
+        <!-- Populated by JS from Category Master -->
       </div>
     </section>
 
@@ -225,12 +219,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <label class="flex flex-col gap-gutter-xs">
           <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Category</span>
           <select id="f-category" class="min-h-[44px] px-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-            <option value="Grains">Grains</option>
-            <option value="Vegetables">Vegetables</option>
-            <option value="Dairy">Dairy</option>
-            <option value="Pulses">Pulses</option>
-            <option value="Oils">Oils</option>
-            <option value="Staples">Staples</option>
+            <!-- Populated by JS from Category Master -->
           </select>
         </label>
         <label class="col-span-2 flex flex-col gap-gutter-xs">
@@ -319,6 +308,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (Array.isArray(stored) && stored.length > 0) items = stored;
       } catch (e) {}
 
+      const DEFAULT_CATEGORIES = [
+        { id: 'CAT-GRAINS', name: 'Grains', desc: 'Rice, flour and grains', status: 'Active' },
+        { id: 'CAT-VEGETABLES', name: 'Vegetables', desc: 'Fresh vegetables', status: 'Active' },
+        { id: 'CAT-DAIRY', name: 'Dairy', desc: 'Milk and dairy products', status: 'Active' },
+        { id: 'CAT-PULSES', name: 'Pulses', desc: 'Beans and pulses', status: 'Active' },
+        { id: 'CAT-OILS', name: 'Oils', desc: 'Cooking oils', status: 'Active' },
+        { id: 'CAT-STAPLES', name: 'Staples', desc: 'Sugar and daily staples', status: 'Active' }
+      ];
+
+      let categories = DEFAULT_CATEGORIES;
+      try {
+        const storedCategories = JSON.parse(localStorage.getItem('fm_categories') || 'null');
+        if (Array.isArray(storedCategories) && storedCategories.length > 0) categories = storedCategories;
+      } catch (e) {}
+
       let activeCategory = 'All';
       let editIndex = -1;
       let deleteIndex = -1;
@@ -331,6 +335,39 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       function saveStorage() {
         try { localStorage.setItem('fm_items', JSON.stringify(items)); } catch (e) {}
+      }
+
+      function renderCategoryControls() {
+        const filterEl = document.getElementById('category-filters');
+        const selectEl = document.getElementById('f-category');
+        const availableCategories = categories.filter(cat => cat.status === 'Active');
+        const currentCategoryExists = availableCategories.some(cat => cat.name === activeCategory);
+        if (activeCategory !== 'All' && !currentCategoryExists) activeCategory = 'All';
+
+        filterEl.innerHTML = '';
+        ['All', ...availableCategories.map(cat => cat.name)].forEach(name => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.dataset.cat = name;
+          chip.className = name === activeCategory
+            ? 'cat-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md'
+            : 'cat-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md';
+          chip.textContent = name;
+          chip.addEventListener('click', () => {
+            activeCategory = name;
+            renderCategoryControls();
+            renderItems();
+          });
+          filterEl.appendChild(chip);
+        });
+
+        selectEl.innerHTML = '';
+        availableCategories.forEach(cat => {
+          const option = document.createElement('option');
+          option.value = cat.name;
+          option.textContent = cat.name;
+          selectEl.appendChild(option);
+        });
       }
 
       function renderItems() {
@@ -397,19 +434,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           });
         });
       }
-
-      document.querySelectorAll('.cat-chip').forEach(chip => {
-        chip.addEventListener('click', (e) => {
-          activeCategory = e.currentTarget.dataset.cat;
-          document.querySelectorAll('.cat-chip').forEach(c => {
-            const active = c.dataset.cat === activeCategory;
-            c.className = active
-              ? 'cat-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md'
-              : 'cat-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md';
-          });
-          renderItems();
-        });
-      });
 
       searchEl.addEventListener('input', renderItems);
 

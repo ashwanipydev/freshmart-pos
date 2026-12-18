@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Category Master - FreshMart POS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'light-primary': '#00652C',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#15803D',
+            'light-secondary-container': '#C4EDC6',
+            'light-on-secondary-container': '#14371D',
+            'light-background': '#F6FBF2',
+            'light-surface': '#F6FBF2',
+            'light-surface-container-low': '#F0F5EC',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container': '#EAEFE6',
+            'light-surface-container-high': '#E4EAE1',
+            'light-on-surface': '#181D17',
+            'light-on-surface-variant': '#3F493F',
+            'light-outline-variant': '#BECABC',
+            'light-error': '#BA1A1A',
+            'light-error-container': '#FFDAD6',
+            'light-on-error-container': '#93000A'
+          },
+          fontFamily: {
+            headline: ['Lato', 'sans-serif'],
+            body: ['Lato', 'sans-serif'],
+            label: ['Lato', 'sans-serif'],
+            mono: ['monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen flex flex-col">
+  <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-4 py-3 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <a href="../masters/Masters.html" aria-label="Back to Masters" class="w-11 h-11 rounded bg-light-surface-container-low text-light-on-surface flex items-center justify-center">
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+      </a>
+      <div>
+        <h1 class="font-headline text-xl font-semibold">Category Master</h1>
+        <p class="text-sm text-light-on-surface-variant">Manage grocery item categories</p>
+      </div>
+    </div>
+    <button id="add-category-btn" type="button" class="min-h-[44px] px-3 rounded bg-light-primary text-light-on-primary inline-flex items-center gap-1">
+      <span class="material-symbols-outlined" aria-hidden="true">add</span>
+      <span class="font-bold">Add</span>
+    </button>
+  </header>
+
+  <main class="flex-1 px-4 py-4 pb-24 flex flex-col gap-3 max-w-md w-full mx-auto">
+    <section class="grid grid-cols-2 gap-2">
+      <article class="rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-3">
+        <p class="text-xs text-light-on-surface-variant">Active categories</p>
+        <p id="active-category-count" class="mt-1 text-xl font-bold text-light-primary">0</p>
+      </article>
+      <article class="rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-3">
+        <p class="text-xs text-light-on-surface-variant">Total categories</p>
+        <p id="total-category-count" class="mt-1 text-xl font-bold">0</p>
+      </article>
+    </section>
+
+    <div class="relative flex items-center">
+      <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant" aria-hidden="true">search</span>
+      <input id="category-search" type="search" placeholder="Search categories" aria-label="Search categories" class="w-full min-h-[48px] pl-10 pr-3 rounded border border-light-outline-variant bg-light-surface-container-lowest">
+    </div>
+    <section id="categories-list" class="flex flex-col gap-3" aria-label="Categories"></section>
+  </main>
+
+  <dialog id="category-modal" aria-labelledby="category-modal-title" class="w-full max-w-sm rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-0">
+    <header class="flex items-center justify-between p-4 border-b border-light-outline-variant">
+      <h2 id="category-modal-title" class="font-headline text-lg font-bold">Add Category</h2>
+      <button id="close-category-modal" type="button" aria-label="Close dialog" class="w-9 h-9 rounded flex items-center justify-center">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <form id="category-form" class="p-4 flex flex-col gap-3">
+      <p id="category-form-error" role="alert" hidden class="text-sm text-light-error bg-light-error-container px-3 py-2 rounded">Category name is required.</p>
+      <label class="flex flex-col gap-1">
+        <span class="text-sm font-bold">Category Name</span>
+        <input id="c-name" type="text" placeholder="e.g., Beverages" class="min-h-[44px] px-3 rounded border border-light-outline-variant bg-light-surface-container-low">
+      </label>
+      <label class="flex flex-col gap-1">
+        <span class="text-sm font-bold">Description</span>
+        <input id="c-desc" type="text" placeholder="Short category description" class="min-h-[44px] px-3 rounded border border-light-outline-variant bg-light-surface-container-low">
+      </label>
+      <label class="flex flex-col gap-1">
+        <span class="text-sm font-bold">Status</span>
+        <select id="c-status" class="min-h-[44px] px-3 rounded border border-light-outline-variant bg-light-surface-container-low">
+          <option value="Active">Active</option>
+          <option value="Inactive">Inactive</option>
+        </select>
+      </label>
+    </form>
+    <footer class="flex items-center justify-end gap-2 p-4 border-t border-light-outline-variant">
+      <button id="cancel-category-modal" type="button" class="min-h-[44px] px-4 rounded border border-light-outline-variant">Cancel</button>
+      <button id="save-category-btn" type="button" class="min-h-[44px] px-4 rounded bg-light-primary text-light-on-primary">Save Category</button>
+    </footer>
+  </dialog>
+
+  <dialog id="delete-dialog" role="alertdialog" class="w-full max-w-sm rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-0">
+    <header class="p-4 pb-2 flex items-center gap-2">
+      <span class="material-symbols-outlined text-light-error" aria-hidden="true">warning</span>
+      <h2 class="text-lg font-bold">Delete category?</h2>
+    </header>
+    <div class="px-4 pb-4"><p id="delete-msg" class="text-sm text-light-on-surface-variant">Are you sure?</p></div>
+    <footer class="flex items-center justify-end gap-2 p-4 border-t border-light-outline-variant">
+      <button id="cancel-delete-btn" type="button" class="min-h-[44px] px-4 rounded border border-light-outline-variant">Cancel</button>
+      <button id="confirm-delete-btn" type="button" class="min-h-[44px] px-4 rounded bg-light-error text-white">Delete</button>
+    </footer>
+  </dialog>
+
+  <script>
+    (function () {
+      const DEFAULT_CATEGORIES = [
+        { id: 'CAT-GRAINS', name: 'Grains', desc: 'Rice, flour and grains', status: 'Active' },
+        { id: 'CAT-VEGETABLES', name: 'Vegetables', desc: 'Fresh vegetables', status: 'Active' },
+        { id: 'CAT-DAIRY', name: 'Dairy', desc: 'Milk and dairy products', status: 'Active' },
+        { id: 'CAT-PULSES', name: 'Pulses', desc: 'Beans and pulses', status: 'Active' },
+        { id: 'CAT-OILS', name: 'Oils', desc: 'Cooking oils', status: 'Active' },
+        { id: 'CAT-STAPLES', name: 'Staples', desc: 'Sugar and daily staples', status: 'Active' }
+      ];
+
+      let categories = DEFAULT_CATEGORIES;
+      try {
+        const stored = JSON.parse(localStorage.getItem('fm_categories') || 'null');
+        if (Array.isArray(stored) && stored.length > 0) categories = stored;
+      } catch (e) {}
+
+      let editIndex = -1;
+      let deleteIndex = -1;
+      const listEl = document.getElementById('categories-list');
+      const searchEl = document.getElementById('category-search');
+      const modal = document.getElementById('category-modal');
+      const deleteDialog = document.getElementById('delete-dialog');
+      const formError = document.getElementById('category-form-error');
+
+      function save() {
+        try { localStorage.setItem('fm_categories', JSON.stringify(categories)); } catch (e) {}
+      }
+
+      function render() {
+        const query = searchEl.value.trim().toLowerCase();
+        const visible = categories.filter(cat =>
+          !query || cat.name.toLowerCase().includes(query) || (cat.desc || '').toLowerCase().includes(query)
+        );
+        document.getElementById('active-category-count').textContent = categories.filter(cat => cat.status === 'Active').length;
+        document.getElementById('total-category-count').textContent = categories.length;
+        listEl.innerHTML = '';
+
+        if (!visible.length) {
+          listEl.innerHTML = '<article class="rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-6 text-center text-light-on-surface-variant">No matching categories found.</article>';
+          return;
+        }
+
+        visible.forEach(cat => {
+          const idx = categories.indexOf(cat);
+          const isActive = cat.status === 'Active';
+          const card = document.createElement('article');
+          card.className = 'bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-4 flex flex-col gap-2';
+          card.innerHTML =
+            '<header class="flex items-start justify-between gap-2">' +
+              '<div class="flex items-center gap-2">' +
+                '<span class="material-symbols-outlined text-light-primary" aria-hidden="true">category</span>' +
+                '<div><h2 class="font-bold">' + cat.name + '</h2><p class="text-xs text-light-on-surface-variant">' + cat.id + '</p></div>' +
+              '</div>' +
+              '<button type="button" data-idx="' + idx + '" class="toggle-status px-2 py-1 rounded-full text-xs font-bold ' + (isActive ? 'bg-green-100 text-green-800' : 'bg-light-surface-container text-light-on-surface-variant') + '">' + cat.status + '</button>' +
+            '</header>' +
+            '<p class="text-sm text-light-on-surface-variant">' + (cat.desc || 'No description') + '</p>' +
+            '<footer class="flex items-center justify-end gap-2 pt-2 border-t border-light-outline-variant">' +
+              '<button type="button" data-idx="' + idx + '" class="edit-btn min-h-[38px] px-3 rounded bg-light-surface-container-low">Edit</button>' +
+              '<button type="button" data-idx="' + idx + '" class="del-btn min-h-[38px] px-3 rounded bg-light-error-container text-light-on-error-container">Delete</button>' +
+            '</footer>';
+          listEl.appendChild(card);
+        });
+
+        listEl.querySelectorAll('.toggle-status').forEach(button => {
+          button.addEventListener('click', event => {
+            const idx = Number(event.currentTarget.dataset.idx);
+            categories[idx].status = categories[idx].status === 'Active' ? 'Inactive' : 'Active';
+            save();
+            render();
+          });
+        });
+        listEl.querySelectorAll('.edit-btn').forEach(button => {
+          button.addEventListener('click', event => {
+            editIndex = Number(event.currentTarget.dataset.idx);
+            const cat = categories[editIndex];
+            document.getElementById('category-modal-title').textContent = 'Edit Category';
+            document.getElementById('c-name').value = cat.name;
+            document.getElementById('c-desc').value = cat.desc || '';
+            document.getElementById('c-status').value = cat.status;
+            formError.hidden = true;
+            modal.showModal();
+          });
+        });
+        listEl.querySelectorAll('.del-btn').forEach(button => {
+          button.addEventListener('click', event => {
+            deleteIndex = Number(event.currentTarget.dataset.idx);
+            document.getElementById('delete-msg').textContent = 'Delete "' + categories[deleteIndex].name + '" from Category Master?';
+            deleteDialog.showModal();
+          });
+        });
+      }
+
+      document.getElementById('add-category-btn').addEventListener('click', () => {
+        editIndex = -1;
+        document.getElementById('category-modal-title').textContent = 'Add Category';
+        document.getElementById('category-form').reset();
+        formError.hidden = true;
+        modal.showModal();
+      });
+      document.getElementById('close-category-modal').addEventListener('click', () => modal.close());
+      document.getElementById('cancel-category-modal').addEventListener('click', () => modal.close());
+      document.getElementById('save-category-btn').addEventListener('click', () => {
+        const name = document.getElementById('c-name').value.trim();
+        const desc = document.getElementById('c-desc').value.trim();
+        const status = document.getElementById('c-status').value;
+        if (!name) {
+          formError.textContent = 'Category name is required.';
+          formError.hidden = false;
+          return;
+        }
+        const duplicate = categories.some((cat, idx) =>
+          idx !== editIndex && cat.name.toLowerCase() === name.toLowerCase()
+        );
+        if (duplicate) {
+          formError.textContent = 'This category already exists.';
+          formError.hidden = false;
+          return;
+        }
+        const record = {
+          id: editIndex >= 0 ? categories[editIndex].id : 'CAT-' + String(Date.now()).slice(-6),
+          name,
+          desc,
+          status
+        };
+        if (editIndex >= 0) categories[editIndex] = record;
+        else categories.push(record);
+        save();
+        render();
+        modal.close();
+      });
+      document.getElementById('cancel-delete-btn').addEventListener('click', () => deleteDialog.close());
+      document.getElementById('confirm-delete-btn').addEventListener('click', () => {
+        if (deleteIndex >= 0) {
+          const deletedName = categories[deleteIndex].name;
+          categories.splice(deleteIndex, 1);
+          try {
+            const storedItems = JSON.parse(localStorage.getItem('fm_items') || 'null');
+            if (Array.isArray(storedItems)) {
+              localStorage.setItem('fm_items', JSON.stringify(storedItems.map(item =>
+                item.category === deletedName ? Object.assign({}, item, { category: categories[0] ? categories[0].name : '' }) : item
+              )));
+            }
+          } catch (e) {}
+          save();
+          render();
+        }
+        deleteDialog.close();
+      });
+      searchEl.addEventListener('input', render);
+      render();
+    })();
+  </script>
+</body>
+</html>
