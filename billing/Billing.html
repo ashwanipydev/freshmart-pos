@@ -217,7 +217,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </p>
 
       <!-- Add to Bill Button -->
-      <button id="add-to-bill-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full min-h-[48px] px-gutter-lg rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center gap-gutter-sm hover:opacity-90 active:opacity-80 transition-colors duration-state-change">
+      <button id="add-to-bill-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full min-h-[48px] px-gutter-lg rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center gap-gutter-sm hover:opacity-90 active:opacity-80 transition-colors duration-state-change disabled:opacity-50 disabled:cursor-not-allowed">
         <span class="material-symbols-outlined" aria-hidden="true">add_shopping_cart</span>
         <span data-design-text-token="label-lg" class="font-label text-label-lg">Add to Bill</span>
       </button>
@@ -325,32 +325,46 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script>
     (function () {
-      const DEFAULT_CATALOG = [
-        { id: 'ITM-101', name: 'Basmati Rice', rate: 95, unit: 'kg', status: 'Active' },
-        { id: 'ITM-102', name: 'Wheat Flour', rate: 48, unit: 'kg', status: 'Active' },
-        { id: 'ITM-103', name: 'Sugar', rate: 44, unit: 'kg', status: 'Active' },
-        { id: 'ITM-104', name: 'Potato', rate: 32, unit: 'kg', status: 'Active' },
-        { id: 'ITM-105', name: 'Onion', rate: 38, unit: 'kg', status: 'Active' },
-        { id: 'ITM-106', name: 'Tomato', rate: 42, unit: 'kg', status: 'Active' },
-        { id: 'ITM-107', name: 'Milk', rate: 56, unit: 'L', status: 'Active' },
-        { id: 'ITM-108', name: 'Cooking Oil', rate: 155, unit: 'L', status: 'Active' },
-        { id: 'ITM-109', name: 'Toor Dal (Pulses)', rate: 148, unit: 'kg', status: 'Active' }
-      ];
-
-      let catalog = DEFAULT_CATALOG;
+      let allItems = [];
+      let rates = [];
+      let units = [];
       try {
         const stored = JSON.parse(localStorage.getItem('fm_items') || 'null');
-        if (Array.isArray(stored) && stored.length > 0) {
-          catalog = stored.filter(i => i.status === 'Active');
-        }
+        if (Array.isArray(stored)) allItems = stored;
+      } catch (e) {}
+      try {
+        const storedRates = JSON.parse(localStorage.getItem('fm_rates') || 'null');
+        if (Array.isArray(storedRates)) rates = storedRates;
+      } catch (e) {}
+      try {
+        const storedUnits = JSON.parse(localStorage.getItem('fm_units') || 'null');
+        if (Array.isArray(storedUnits)) units = storedUnits;
       } catch (e) {}
 
+      const activeUnitsById = new Map(units.filter(unit => unit.status === 'Active').map(unit => [unit.id, unit]));
+      const catalog = allItems.filter(item => item.status === 'Active' && activeUnitsById.has(item.unitId));
+      const today = new Date();
+      const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+      function getCurrentRate(item) {
+        if (!item) return null;
+        return rates
+          .filter(rate =>
+            rate.itemId === item.id &&
+            rate.unitId === item.unitId &&
+            rate.date <= localToday &&
+            rate.status !== 'Inactive' &&
+            Number.isFinite(Number(rate.price)) &&
+            Number(rate.price) > 0
+          )
+          .sort((a, b) =>
+            (b.date || '').localeCompare(a.date || '') ||
+            (b.recordedAt || '').localeCompare(a.recordedAt || '') ||
+            rates.indexOf(b) - rates.indexOf(a)
+          )[0] || null;
+      }
+
       let selectedItem = catalog[0];
-      let billLines = [
-        { id: 'ITM-101', name: 'Basmati Rice', rate: 95, unit: 'kg', qty: 2 },
-        { id: 'ITM-107', name: 'Milk', rate: 56, unit: 'L', qty: 2 },
-        { id: 'ITM-109', name: 'Toor Dal (Pulses)', rate: 148, unit: 'kg', qty: 1 }
-      ];
+      let billLines = [];
 
       const searchEl = document.getElementById('item-search');
       const chipsEl = document.getElementById('quick-items-row');
@@ -397,12 +411,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       function updateSelectedPreview() {
-        if (!selectedItem) return;
+        const addButton = document.getElementById('add-to-bill-btn');
+        const currentRate = getCurrentRate(selectedItem);
+        const unit = selectedItem ? activeUnitsById.get(selectedItem.unitId) : null;
+        if (!selectedItem || !unit) {
+          selNameEl.textContent = 'No active item selected';
+          selRateEl.textContent = 'Select an item with an active weight unit';
+          qtyLabelEl.textContent = 'Quantity';
+          previewTotalEl.textContent = fmt(0);
+          addButton.disabled = true;
+          return;
+        }
         selNameEl.textContent = selectedItem.name;
-        selRateEl.textContent = fmt(selectedItem.rate) + ' / ' + selectedItem.unit;
-        qtyLabelEl.textContent = 'Qty (' + selectedItem.unit + ')';
+        selRateEl.textContent = currentRate ? fmt(currentRate.price) + ' / ' + unit.short : 'No effective rate configured';
+        qtyLabelEl.textContent = 'Qty (' + unit.short + ')';
         const qty = parseFloat(qtyInputEl.value) || 0;
-        previewTotalEl.textContent = fmt(selectedItem.rate * qty);
+        previewTotalEl.textContent = fmt(currentRate ? currentRate.price * qty : 0);
+        addButton.disabled = !currentRate;
       }
 
       function renderBill() {
@@ -473,17 +498,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       document.getElementById('add-to-bill-btn').addEventListener('click', () => {
         const qty = parseFloat(qtyInputEl.value);
-        if (!selectedItem || isNaN(qty) || qty <= 0) {
-          errorEl.textContent = 'Enter a weight or quantity greater than 0.';
+        const currentRate = getCurrentRate(selectedItem);
+        const unit = selectedItem ? activeUnitsById.get(selectedItem.unitId) : null;
+        if (!selectedItem || !currentRate || !unit || isNaN(qty) || qty <= 0) {
+          errorEl.textContent = !currentRate
+            ? 'No effective rate exists for this item today. Add an effective rate in Rate Master.'
+            : 'Enter a weight or quantity greater than 0.';
           errorEl.hidden = false;
           return;
         }
         errorEl.hidden = true;
-        const existing = billLines.find(l => l.id === selectedItem.id);
+        const existing = billLines.find(l => l.id === selectedItem.id && l.unitId === selectedItem.unitId);
         if (existing) {
           existing.qty = Number((existing.qty + qty).toFixed(2));
         } else {
-          billLines.push({ id: selectedItem.id, name: selectedItem.name, rate: selectedItem.rate, unit: selectedItem.unit, qty });
+          billLines.push({
+            id: selectedItem.id,
+            name: selectedItem.name,
+            rate: Number(currentRate.price),
+            unitId: unit.id,
+            unit: unit.short,
+            effectiveDate: currentRate.date,
+            qty
+          });
         }
         qtyInputEl.value = '1';
         updateSelectedPreview();
@@ -503,9 +540,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
 
       document.getElementById('generate-bill-btn').addEventListener('click', (e) => {
-        if (billLines.length === 0) {
+        if (billLines.length === 0 || billLines.some(line => !getCurrentRate(catalog.find(item => item.id === line.id)))) {
           e.preventDefault();
-          errorEl.textContent = 'Add at least one item before generating a bill.';
+          errorEl.textContent = billLines.length === 0
+            ? 'Add at least one item before generating a bill.'
+            : 'A selected item no longer has an effective rate. Update the bill before continuing.';
           errorEl.hidden = false;
           return;
         }

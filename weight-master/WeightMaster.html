@@ -180,6 +180,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <!-- Main Content -->
   <main class="flex-1 px-page-margin py-gutter-lg pb-24 flex flex-col gap-gutter-md max-w-md w-full mx-auto">
+    <p id="unit-usage-error" role="alert" hidden class="rounded border border-light-error bg-light-error-container px-gutter-md py-gutter-sm text-body-sm text-light-error"></p>
     <section aria-label="Unit Summary" class="grid grid-cols-2 gap-gutter-sm">
       <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md">
         <p class="font-label text-label-sm text-light-on-surface-variant">Active units</p>
@@ -262,17 +263,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script>
     (function () {
-      const DEFAULT_UNITS = [
-        { id: 'WT-100', name: '100 Gram', short: '100g', desc: 'Small retail pack', status: 'Active' },
-        { id: 'WT-250', name: '250 Gram', short: '250g', desc: 'Quarter kilogram pack', status: 'Active' },
-        { id: 'WT-500', name: '500 Gram', short: '500g', desc: 'Half kilogram pack', status: 'Active' },
-        { id: 'WT-1KG', name: '1 Kilogram', short: '1kg', desc: 'Standard kilogram pack', status: 'Active' }
-      ];
-
-      let units = DEFAULT_UNITS;
+      let units = [];
       try {
         const stored = JSON.parse(localStorage.getItem('fm_units') || 'null');
-        if (Array.isArray(stored) && stored.length > 0) units = stored;
+        if (Array.isArray(stored)) units = stored;
       } catch (e) {}
 
       let editIdx = -1;
@@ -285,6 +279,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const unitModal = document.getElementById('unit-modal');
       const deleteDialog = document.getElementById('delete-dialog');
       const formError = document.getElementById('unit-form-error');
+      const usageError = document.getElementById('unit-usage-error');
+
+      function hasAssignedItems(unitId) {
+        try {
+          const storedItems = JSON.parse(localStorage.getItem('fm_items') || '[]');
+          return Array.isArray(storedItems) && storedItems.some(item => item.unitId === unitId);
+        } catch (e) {
+          return true;
+        }
+      }
+
+      function showUnitUsageError(unit) {
+        usageError.textContent = 'Cannot deactivate or delete "' + unit.name + '" because it is assigned to an item. Update or remove those items first.';
+        usageError.hidden = false;
+      }
 
       function save() {
         try { localStorage.setItem('fm_units', JSON.stringify(units)); } catch (e) {}
@@ -333,6 +342,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         listEl.querySelectorAll('.toggle-status').forEach(b => {
           b.addEventListener('click', (e) => {
             const idx = Number(e.currentTarget.dataset.idx);
+            if (units[idx].status === 'Active' && hasAssignedItems(units[idx].id)) {
+              showUnitUsageError(units[idx]);
+              return;
+            }
+            usageError.hidden = true;
             units[idx].status = units[idx].status === 'Active' ? 'Inactive' : 'Active';
             save();
             render();
@@ -356,6 +370,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         listEl.querySelectorAll('.del-btn').forEach(b => {
           b.addEventListener('click', (e) => {
             delIdx = Number(e.currentTarget.dataset.idx);
+            if (hasAssignedItems(units[delIdx].id)) {
+              showUnitUsageError(units[delIdx]);
+              return;
+            }
+            usageError.hidden = true;
             document.getElementById('delete-msg').textContent = 'Delete "' + units[delIdx].name + ' (' + units[delIdx].short + ')"?';
             deleteDialog.showModal();
           });

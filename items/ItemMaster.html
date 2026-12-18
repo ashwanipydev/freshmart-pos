@@ -165,9 +165,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
     <div>
       <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Item Master</h1>
-      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Manage grocery items, rates &amp; units</p>
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Manage grocery items and units</p>
     </div>
-    <button id="add-item-btn" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="min-h-[44px] px-gutter-md rounded bg-light-primary text-light-on-primary inline-flex items-center gap-gutter-xs hover:bg-light-primary-container transition-colors duration-state-change">
+    <button id="add-item-btn" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="min-h-[44px] px-gutter-md rounded bg-light-primary text-light-on-primary inline-flex items-center gap-gutter-xs hover:bg-light-primary-container transition-colors duration-state-change disabled:opacity-50 disabled:cursor-not-allowed">
       <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
       <span data-design-text-token="label-lg" class="font-label text-label-lg">Add Item</span>
     </button>
@@ -175,6 +175,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <!-- Main Content -->
   <main class="flex-1 px-page-margin py-gutter-lg pb-24 flex flex-col gap-gutter-md max-w-md w-full mx-auto">
+    <p id="unit-setup-notice" hidden class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-md text-body-sm text-light-on-surface-variant">
+      Add an active unit in <a href="../weight-master/WeightMaster.html" class="text-light-primary underline">Weight Master</a> before creating items.
+    </p>
 
     <!-- Search & Category Filter -->
     <section aria-label="Search and Filter Items" class="flex flex-col gap-gutter-sm">
@@ -220,6 +223,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Category</span>
           <select id="f-category" class="min-h-[44px] px-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
             <!-- Populated by JS from Category Master -->
+          </select>
+        </label>
+        <label class="col-span-2 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Weight Unit</span>
+          <select id="f-unit" required class="min-h-[44px] px-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <!-- Populated by JS from Weight Master -->
           </select>
         </label>
         <label class="col-span-2 flex flex-col gap-gutter-xs">
@@ -290,23 +299,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script>
     (function () {
-      const DEFAULT_ITEMS = [
-        { id: 'ITM-101', name: 'Basmati Rice', category: 'Grains', rate: 95, unit: 'kg', desc: 'Aged long-grain rice', status: 'Active' },
-        { id: 'ITM-102', name: 'Wheat Flour', category: 'Grains', rate: 48, unit: 'kg', desc: 'Whole wheat chakki atta', status: 'Active' },
-        { id: 'ITM-103', name: 'Sugar', category: 'Staples', rate: 44, unit: 'kg', desc: 'Refined crystal sugar', status: 'Active' },
-        { id: 'ITM-104', name: 'Potato', category: 'Vegetables', rate: 32, unit: 'kg', desc: 'Fresh farm potatoes', status: 'Active' },
-        { id: 'ITM-105', name: 'Onion', category: 'Vegetables', rate: 38, unit: 'kg', desc: 'Red cooking onions', status: 'Active' },
-        { id: 'ITM-106', name: 'Tomato', category: 'Vegetables', rate: 42, unit: 'kg', desc: 'Ripe hybrid tomatoes', status: 'Active' },
-        { id: 'ITM-107', name: 'Milk', category: 'Dairy', rate: 56, unit: 'L', desc: 'Full cream fresh milk', status: 'Active' },
-        { id: 'ITM-108', name: 'Cooking Oil', category: 'Oils', rate: 155, unit: 'L', desc: 'Refined sunflower oil', status: 'Active' },
-        { id: 'ITM-109', name: 'Toor Dal (Pulses)', category: 'Pulses', rate: 148, unit: 'kg', desc: 'Unpolished yellow pigeon peas', status: 'Active' }
-      ];
-
-      let items = DEFAULT_ITEMS;
+      let items = [];
       try {
         const stored = JSON.parse(localStorage.getItem('fm_items') || 'null');
-        if (Array.isArray(stored) && stored.length > 0) items = stored;
+        if (Array.isArray(stored)) items = stored;
       } catch (e) {}
+
+      let units = [];
+      try {
+        const storedUnits = JSON.parse(localStorage.getItem('fm_units') || 'null');
+        if (Array.isArray(storedUnits)) units = storedUnits;
+      } catch (e) {}
+      const activeUnits = units.filter(unit => unit.status === 'Active');
+      let migratedItems = false;
+      items.forEach(item => {
+        if (!item.unitId) {
+          const matchingUnit = activeUnits.find(unit => unit.short === item.unit);
+          if (matchingUnit) {
+            item.unitId = matchingUnit.id;
+            migratedItems = true;
+          }
+        }
+      });
 
       const DEFAULT_CATEGORIES = [
         { id: 'CAT-GRAINS', name: 'Grains', desc: 'Rice, flour and grains', status: 'Active' },
@@ -370,6 +384,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       }
 
+      function renderUnitOptions(selectedUnitId) {
+        const unitSelect = document.getElementById('f-unit');
+        unitSelect.innerHTML = '';
+        activeUnits.forEach(unit => {
+          const option = document.createElement('option');
+          option.value = unit.id;
+          option.textContent = unit.name + ' (' + unit.short + ')';
+          unitSelect.appendChild(option);
+        });
+        if (selectedUnitId && activeUnits.some(unit => unit.id === selectedUnitId)) {
+          unitSelect.value = selectedUnitId;
+        }
+      }
+
       function renderItems() {
         const q = searchEl.value.trim().toLowerCase();
         const filtered = items.filter(it => {
@@ -396,7 +424,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <header class="flex items-start justify-between gap-gutter-sm">
               <div>
                 <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">${item.name}</h2>
-                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">${item.id} · ${item.category}</p>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">${item.id} · ${item.category} · ${item.unit || 'Unit not assigned'}</p>
               </div>
               <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm ${isActive ? 'bg-success-container text-on-success-container' : 'bg-light-surface-container text-light-on-surface-variant'}">${item.status}</span>
             </header>
@@ -419,6 +447,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             document.getElementById('f-name').value = it.name;
             document.getElementById('f-code').value = it.id;
             document.getElementById('f-category').value = it.category;
+            document.getElementById('f-unit').value = it.unitId || '';
             document.getElementById('f-desc').value = it.desc || '';
             document.getElementById('f-status').value = it.status;
             formError.hidden = true;
@@ -438,10 +467,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       searchEl.addEventListener('input', renderItems);
 
       document.getElementById('add-item-btn').addEventListener('click', () => {
+        if (activeUnits.length === 0) return;
         editIndex = -1;
         document.getElementById('item-modal-title').textContent = 'Add Grocery Item';
         document.getElementById('item-form').reset();
         document.getElementById('f-code').value = 'ITM-' + (101 + items.length);
+        renderUnitOptions();
         formError.hidden = true;
         itemModal.showModal();
       });
@@ -453,16 +484,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const name = document.getElementById('f-name').value.trim();
         const id = document.getElementById('f-code').value.trim();
         const category = document.getElementById('f-category').value;
+        const unitId = document.getElementById('f-unit').value;
+        const unit = activeUnits.find(candidate => candidate.id === unitId);
         const desc = document.getElementById('f-desc').value.trim();
         const status = document.getElementById('f-status').value;
 
-        if (!name || !id) {
+        if (!name || !id || !unit) {
+          formError.textContent = 'Enter an item name and code, and select an active weight unit.';
           formError.hidden = false;
           return;
         }
         formError.hidden = true;
-        const existing = editIndex >= 0 ? items[editIndex] : null;
-        const record = { id, name, category, desc, status };
+        const record = { id, name, category, unitId, unit: unit.short, desc, status };
         if (editIndex >= 0) items[editIndex] = record;
         else items.unshift(record);
         saveStorage();
@@ -480,6 +513,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         deleteDialog.close();
       });
 
+      document.getElementById('add-item-btn').disabled = activeUnits.length === 0;
+      document.getElementById('unit-setup-notice').hidden = activeUnits.length > 0;
+      renderUnitOptions();
+      if (migratedItems) saveStorage();
       renderItems();
     })();
   </script>
