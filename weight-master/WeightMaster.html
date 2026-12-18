@@ -180,6 +180,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <!-- Main Content -->
   <main class="flex-1 px-page-margin py-gutter-lg pb-24 flex flex-col gap-gutter-md max-w-md w-full mx-auto">
+    <section aria-label="Unit Summary" class="grid grid-cols-2 gap-gutter-sm">
+      <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md">
+        <p class="font-label text-label-sm text-light-on-surface-variant">Active units</p>
+        <p id="active-unit-count" class="mt-gutter-xs font-headline text-headline-md tabular-nums text-light-primary">0</p>
+      </article>
+      <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md">
+        <p class="font-label text-label-sm text-light-on-surface-variant">Total units</p>
+        <p id="total-unit-count" class="mt-gutter-xs font-headline text-headline-md tabular-nums text-light-on-surface">0</p>
+      </article>
+    </section>
+    <div class="relative flex items-center">
+      <span class="material-symbols-outlined absolute left-gutter-md text-light-on-surface-variant pointer-events-none" aria-hidden="true">search</span>
+      <input id="unit-search" type="search" placeholder="Search unit name or short name" aria-label="Search measurement units" class="w-full min-h-[48px] pl-10 pr-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+    </div>
     <section id="units-list" aria-label="Measurement Units" class="flex flex-col gap-gutter-md">
       <!-- Populated by JS -->
     </section>
@@ -266,6 +280,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       let delIdx = -1;
 
       const listEl = document.getElementById('units-list');
+      const searchEl = document.getElementById('unit-search');
+      const activeCountEl = document.getElementById('active-unit-count');
+      const totalCountEl = document.getElementById('total-unit-count');
       const unitModal = document.getElementById('unit-modal');
       const deleteDialog = document.getElementById('delete-dialog');
       const formError = document.getElementById('unit-form-error');
@@ -276,7 +293,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       function render() {
         listEl.innerHTML = '';
-        units.forEach((u, idx) => {
+        const query = searchEl.value.trim().toLowerCase();
+        const visibleUnits = query
+          ? units.filter(u => u.name.toLowerCase().includes(query) || u.short.toLowerCase().includes(query))
+          : units;
+
+        activeCountEl.textContent = String(units.filter(u => u.status === 'Active').length);
+        totalCountEl.textContent = String(units.length);
+
+        if (visibleUnits.length === 0) {
+          listEl.innerHTML = '<article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl text-center text-body-md text-light-on-surface-variant">No matching units found.</article>';
+          return;
+        }
+
+        visibleUnits.forEach((u) => {
+          const idx = units.indexOf(u);
           const isActive = u.status === 'Active';
           const card = document.createElement('article');
           card.setAttribute('data-component-id', 'card-action');
@@ -370,6 +401,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
         deleteDialog.close();
       });
+
+      searchEl.addEventListener('input', render);
 
       render();
     })();
