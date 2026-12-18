@@ -1,0 +1,482 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Items (Item Master) — FreshMart POS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2500a12975a1fd81===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#00652C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#15803D',
+        'light-on-primary-container': '#D3FFD5',
+        'light-secondary': '#436648',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C4EDC6',
+        'light-on-secondary-container': '#14371D',
+        'light-tertiary': '#97344A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B64C62',
+        'light-on-tertiary-container': '#FFF1F1',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6FBF2',
+        'light-on-background': '#181D17',
+        'light-surface': '#F6FBF2',
+        'light-surface-dim': '#D6DCD3',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F5EC',
+        'light-surface-container': '#EAEFE6',
+        'light-surface-container-high': '#E4EAE1',
+        'light-surface-container-highest': '#DFE4DB',
+        'light-on-surface': '#181D17',
+        'light-surface-variant': '#DAE6D7',
+        'light-on-surface-variant': '#3F493F',
+        'light-outline': '#6F7A6E',
+        'light-outline-variant': '#BECABC',
+        'light-inverse-surface': '#2C322C',
+        'light-inverse-on-surface': '#EDF2E9',
+        'light-inverse-primary': '#79DB8D',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#79DB8D',
+        'dark-on-primary': '#003916',
+        'dark-primary-container': '#15803D',
+        'dark-on-primary-container': '#D3FFD5',
+        'dark-secondary': '#A9D0AB',
+        'dark-on-secondary': '#14371D',
+        'dark-secondary-container': '#2E5134',
+        'dark-on-secondary-container': '#9BC29D',
+        'dark-tertiary': '#FFB2BD',
+        'dark-on-tertiary': '#630A25',
+        'dark-tertiary-container': '#B64C62',
+        'dark-on-tertiary-container': '#FFF1F1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F1510',
+        'dark-on-background': '#DFE4DB',
+        'dark-surface': '#0F1510',
+        'dark-surface-dim': '#0F1510',
+        'dark-surface-bright': '#353B34',
+        'dark-surface-container-lowest': '#0A0F0A',
+        'dark-surface-container-low': '#181D17',
+        'dark-surface-container': '#1B211B',
+        'dark-surface-container-high': '#262B26',
+        'dark-surface-container-highest': '#313630',
+        'dark-on-surface': '#DFE4DB',
+        'dark-surface-variant': '#3F493F',
+        'dark-on-surface-variant': '#BECABC',
+        'dark-outline': '#889487',
+        'dark-outline-variant': '#3F493F',
+        'dark-inverse-surface': '#DFE4DB',
+        'dark-inverse-on-surface': '#2C322C',
+        'dark-inverse-primary': '#006D30',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Top App Bar -->
+  <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+    <div>
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Item Master</h1>
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Manage grocery items, rates &amp; units</p>
+    </div>
+    <button id="add-item-btn" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="min-h-[44px] px-gutter-md rounded bg-light-primary text-light-on-primary inline-flex items-center gap-gutter-xs hover:bg-light-primary-container transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+      <span data-design-text-token="label-lg" class="font-label text-label-lg">Add Item</span>
+    </button>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 px-page-margin py-gutter-lg pb-24 flex flex-col gap-gutter-md max-w-md w-full mx-auto">
+
+    <!-- Search & Category Filter -->
+    <section aria-label="Search and Filter Items" class="flex flex-col gap-gutter-sm">
+      <div class="relative flex items-center">
+        <span class="material-symbols-outlined absolute left-gutter-md text-light-on-surface-variant pointer-events-none" aria-hidden="true">search</span>
+        <input id="item-search" type="search" placeholder="Search item name or code..." aria-label="Search item name or code" class="w-full min-h-[48px] pl-10 pr-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+      </div>
+
+      <div id="category-filters" class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs">
+        <button type="button" data-cat="All" class="cat-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md">All</button>
+        <button type="button" data-cat="Grains" class="cat-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">Grains</button>
+        <button type="button" data-cat="Vegetables" class="cat-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">Vegetables</button>
+        <button type="button" data-cat="Dairy" class="cat-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">Dairy</button>
+        <button type="button" data-cat="Pulses" class="cat-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">Pulses</button>
+        <button type="button" data-cat="Oils" class="cat-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">Oils</button>
+        <button type="button" data-cat="Staples" class="cat-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">Staples</button>
+      </div>
+    </section>
+
+    <!-- Items List -->
+    <section id="items-list" aria-label="Grocery Items" class="flex flex-col gap-gutter-md">
+      <!-- Populated by JS -->
+    </section>
+
+  </main>
+
+  <!-- Add / Edit Item Modal -->
+  <dialog id="item-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="item-modal-title" class="w-full max-w-sm rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-0 backdrop:bg-light-scrim/50">
+    <header class="flex items-center justify-between gap-gutter-md p-gutter-lg border-b border-light-outline-variant">
+      <h2 id="item-modal-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Add Grocery Item</h2>
+      <button id="close-item-modal" type="button" aria-label="Close dialog" class="w-9 h-9 rounded flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <form id="item-form" class="p-gutter-lg flex flex-col gap-gutter-md">
+      <p id="item-form-error" role="alert" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-light-error bg-light-error-container px-gutter-md py-gutter-xs rounded">
+        Please enter a valid item name, code, and rate.
+      </p>
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <label class="col-span-2 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Item Name</span>
+          <input id="f-name" type="text" placeholder="e.g., Basmati Rice" class="min-h-[44px] px-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Item Code</span>
+          <input id="f-code" type="text" placeholder="ITM-110" class="min-h-[44px] px-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Category</span>
+          <select id="f-category" class="min-h-[44px] px-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <option value="Grains">Grains</option>
+            <option value="Vegetables">Vegetables</option>
+            <option value="Dairy">Dairy</option>
+            <option value="Pulses">Pulses</option>
+            <option value="Oils">Oils</option>
+            <option value="Staples">Staples</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Rate (₹)</span>
+          <input id="f-rate" type="number" step="0.5" min="0" placeholder="60.00" class="min-h-[44px] px-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Weight Unit</span>
+          <select id="f-unit" class="min-h-[44px] px-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <option value="kg">Kilogram (kg)</option>
+            <option value="g">Gram (g)</option>
+            <option value="L">Litre (L)</option>
+            <option value="ml">Millilitre (ml)</option>
+            <option value="pcs">Piece (pcs)</option>
+          </select>
+        </label>
+        <label class="col-span-2 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Description</span>
+          <input id="f-desc" type="text" placeholder="Short product note" class="min-h-[44px] px-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+        <label class="col-span-2 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Status</span>
+          <select id="f-status" class="min-h-[44px] px-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+        </label>
+      </div>
+    </form>
+    <footer class="flex items-center justify-end gap-gutter-sm p-gutter-lg border-t border-light-outline-variant bg-light-surface-container-low">
+      <button id="cancel-item-modal" type="button" class="min-h-[44px] px-gutter-lg rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+      </button>
+      <button id="save-item-btn" type="button" class="min-h-[44px] px-gutter-lg rounded bg-light-primary text-light-on-primary">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Save Item</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <!-- Delete Confirmation Dialog -->
+  <dialog id="delete-dialog" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" aria-labelledby="delete-dialog-title" aria-describedby="delete-dialog-body" class="w-full max-w-sm rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-0 backdrop:bg-light-scrim/50">
+    <header class="p-gutter-lg pb-gutter-sm flex items-center gap-gutter-sm">
+      <span class="material-symbols-outlined text-light-error" aria-hidden="true">warning</span>
+      <h2 id="delete-dialog-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Delete item?</h2>
+    </header>
+    <div id="delete-dialog-body" class="px-gutter-lg pb-gutter-lg">
+      <p id="delete-msg" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Are you sure you want to delete this item?</p>
+    </div>
+    <footer class="flex items-center justify-end gap-gutter-sm p-gutter-lg border-t border-light-outline-variant bg-light-surface-container-low">
+      <button id="cancel-delete-btn" type="button" class="min-h-[44px] px-gutter-lg rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+      </button>
+      <button id="confirm-delete-btn" type="button" class="min-h-[44px] px-gutter-lg rounded bg-light-error text-light-on-error">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Delete</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <!-- Bottom Navigation -->
+  <nav aria-label="Primary Navigation" class="fixed bottom-0 inset-x-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant h-16 grid grid-cols-5">
+    <a href="../dashboard/Dashboard.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+      <span class="material-symbols-outlined" aria-hidden="true">dashboard</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Dashboard</span>
+    </a>
+    <a href="../billing/Billing.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+      <span class="material-symbols-outlined" aria-hidden="true">point_of_sale</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Billing</span>
+    </a>
+    <a href="../items/ItemMaster.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs text-light-primary bg-light-secondary-container/40">
+      <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">inventory_2</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Items</span>
+    </a>
+    <a href="../masters/Masters.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+      <span class="material-symbols-outlined" aria-hidden="true">tune</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Masters</span>
+    </a>
+    <a href="../settings/Settings.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+      <span class="material-symbols-outlined" aria-hidden="true">settings</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Settings</span>
+    </a>
+  </nav>
+
+  <script>
+    (function () {
+      const DEFAULT_ITEMS = [
+        { id: 'ITM-101', name: 'Basmati Rice', category: 'Grains', rate: 95, unit: 'kg', desc: 'Aged long-grain rice', status: 'Active' },
+        { id: 'ITM-102', name: 'Wheat Flour', category: 'Grains', rate: 48, unit: 'kg', desc: 'Whole wheat chakki atta', status: 'Active' },
+        { id: 'ITM-103', name: 'Sugar', category: 'Staples', rate: 44, unit: 'kg', desc: 'Refined crystal sugar', status: 'Active' },
+        { id: 'ITM-104', name: 'Potato', category: 'Vegetables', rate: 32, unit: 'kg', desc: 'Fresh farm potatoes', status: 'Active' },
+        { id: 'ITM-105', name: 'Onion', category: 'Vegetables', rate: 38, unit: 'kg', desc: 'Red cooking onions', status: 'Active' },
+        { id: 'ITM-106', name: 'Tomato', category: 'Vegetables', rate: 42, unit: 'kg', desc: 'Ripe hybrid tomatoes', status: 'Active' },
+        { id: 'ITM-107', name: 'Milk', category: 'Dairy', rate: 56, unit: 'L', desc: 'Full cream fresh milk', status: 'Active' },
+        { id: 'ITM-108', name: 'Cooking Oil', category: 'Oils', rate: 155, unit: 'L', desc: 'Refined sunflower oil', status: 'Active' },
+        { id: 'ITM-109', name: 'Toor Dal (Pulses)', category: 'Pulses', rate: 148, unit: 'kg', desc: 'Unpolished yellow pigeon peas', status: 'Active' }
+      ];
+
+      let items = DEFAULT_ITEMS;
+      try {
+        const stored = JSON.parse(localStorage.getItem('fm_items') || 'null');
+        if (Array.isArray(stored) && stored.length > 0) items = stored;
+      } catch (e) {}
+
+      let activeCategory = 'All';
+      let editIndex = -1;
+      let deleteIndex = -1;
+
+      const listEl = document.getElementById('items-list');
+      const searchEl = document.getElementById('item-search');
+      const itemModal = document.getElementById('item-modal');
+      const deleteDialog = document.getElementById('delete-dialog');
+      const formError = document.getElementById('item-form-error');
+
+      function saveStorage() {
+        try { localStorage.setItem('fm_items', JSON.stringify(items)); } catch (e) {}
+      }
+
+      function renderItems() {
+        const q = searchEl.value.trim().toLowerCase();
+        const filtered = items.filter(it => {
+          const matchCat = activeCategory === 'All' || it.category === activeCategory;
+          const matchQ = !q || it.name.toLowerCase().includes(q) || it.id.toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+
+        listEl.innerHTML = '';
+        if (filtered.length === 0) {
+          listEl.innerHTML = '<div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl text-center text-body-md text-light-on-surface-variant">No grocery items match your search.</div>';
+          return;
+        }
+
+        filtered.forEach(item => {
+          const idx = items.indexOf(item);
+          const isActive = item.status === 'Active';
+          const card = document.createElement('article');
+          card.setAttribute('data-component-id', 'card-action');
+          card.setAttribute('data-component-type', 'card');
+          card.setAttribute('data-component-variant', 'action');
+          card.className = 'bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm';
+          card.innerHTML = `
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">${item.name}</h2>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">${item.id} · ${item.category}</p>
+              </div>
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm ${isActive ? 'bg-success-container text-on-success-container' : 'bg-light-surface-container text-light-on-surface-variant'}">${item.status}</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">${item.desc || ''}</p>
+              <p data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary tabular-nums shrink-0">₹${Number(item.rate).toFixed(2)} / ${item.unit}</p>
+            </div>
+            <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+              <button type="button" data-idx="${idx}" class="edit-btn min-h-[38px] px-gutter-md rounded bg-light-surface-container-low text-light-on-surface font-label text-label-md">Edit</button>
+              <button type="button" data-idx="${idx}" class="del-btn min-h-[38px] px-gutter-md rounded bg-light-error-container text-light-on-error-container font-label text-label-md">Delete</button>
+            </footer>
+          `;
+          listEl.appendChild(card);
+        });
+
+        listEl.querySelectorAll('.edit-btn').forEach(b => {
+          b.addEventListener('click', (e) => {
+            editIndex = Number(e.currentTarget.dataset.idx);
+            const it = items[editIndex];
+            document.getElementById('item-modal-title').textContent = 'Edit Grocery Item';
+            document.getElementById('f-name').value = it.name;
+            document.getElementById('f-code').value = it.id;
+            document.getElementById('f-category').value = it.category;
+            document.getElementById('f-rate').value = it.rate;
+            document.getElementById('f-unit').value = it.unit;
+            document.getElementById('f-desc').value = it.desc || '';
+            document.getElementById('f-status').value = it.status;
+            formError.hidden = true;
+            itemModal.showModal();
+          });
+        });
+
+        listEl.querySelectorAll('.del-btn').forEach(b => {
+          b.addEventListener('click', (e) => {
+            deleteIndex = Number(e.currentTarget.dataset.idx);
+            document.getElementById('delete-msg').textContent = 'Delete "' + items[deleteIndex].name + '" from Item Master?';
+            deleteDialog.showModal();
+          });
+        });
+      }
+
+      document.querySelectorAll('.cat-chip').forEach(chip => {
+        chip.addEventListener('click', (e) => {
+          activeCategory = e.currentTarget.dataset.cat;
+          document.querySelectorAll('.cat-chip').forEach(c => {
+            const active = c.dataset.cat === activeCategory;
+            c.className = active
+              ? 'cat-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md'
+              : 'cat-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md';
+          });
+          renderItems();
+        });
+      });
+
+      searchEl.addEventListener('input', renderItems);
+
+      document.getElementById('add-item-btn').addEventListener('click', () => {
+        editIndex = -1;
+        document.getElementById('item-modal-title').textContent = 'Add Grocery Item';
+        document.getElementById('item-form').reset();
+        document.getElementById('f-code').value = 'ITM-' + (101 + items.length);
+        formError.hidden = true;
+        itemModal.showModal();
+      });
+
+      document.getElementById('close-item-modal').addEventListener('click', () => itemModal.close());
+      document.getElementById('cancel-item-modal').addEventListener('click', () => itemModal.close());
+
+      document.getElementById('save-item-btn').addEventListener('click', () => {
+        const name = document.getElementById('f-name').value.trim();
+        const id = document.getElementById('f-code').value.trim();
+        const category = document.getElementById('f-category').value;
+        const rate = parseFloat(document.getElementById('f-rate').value);
+        const unit = document.getElementById('f-unit').value;
+        const desc = document.getElementById('f-desc').value.trim();
+        const status = document.getElementById('f-status').value;
+
+        if (!name || !id || isNaN(rate) || rate <= 0) {
+          formError.hidden = false;
+          return;
+        }
+        formError.hidden = true;
+        const record = { id, name, category, rate, unit, desc, status };
+        if (editIndex >= 0) items[editIndex] = record;
+        else items.unshift(record);
+        saveStorage();
+        renderItems();
+        itemModal.close();
+      });
+
+      document.getElementById('cancel-delete-btn').addEventListener('click', () => deleteDialog.close());
+      document.getElementById('confirm-delete-btn').addEventListener('click', () => {
+        if (deleteIndex >= 0) {
+          items.splice(deleteIndex, 1);
+          saveStorage();
+          renderItems();
+        }
+        deleteDialog.close();
+      });
+
+      renderItems();
+    })();
+  </script>
+
+
+</body></html>

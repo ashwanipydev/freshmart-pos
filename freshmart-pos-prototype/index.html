@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FreshMart POS — Prototype</title>
+<style>
+:root{--green:#00652c;--green2:#15803d;--bg:#f6fbf2;--ink:#181d17;--muted:#687568;--line:#dce5d9;--white:#fff}
+*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg)}
+.app{height:100vh;height:100dvh;display:grid;grid-template-columns:248px minmax(0,1fr);overflow:hidden}
+.sidebar{background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.brand{height:76px;padding:17px 20px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
+.logo{width:40px;height:40px;border-radius:12px;background:#e3f4e5;color:var(--green);display:grid;place-items:center;font-size:22px}
+.brand strong{display:block;font-size:16px;letter-spacing:-.3px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.nav{padding:18px 12px;overflow:auto;flex:1}.nav-label{font-size:10px;font-weight:800;letter-spacing:1.2px;color:#8a9589;padding:0 10px 9px;text-transform:uppercase}
+.nav a{display:flex;align-items:center;gap:12px;text-decoration:none;color:#465246;padding:11px 12px;border-radius:9px;font-size:13px;font-weight:600;margin:3px 0;transition:.15s}
+.nav a:hover{background:#f1f7ef;color:var(--green)}.nav a.active{background:#e7f4e7;color:var(--green);font-weight:750}
+.nav .ico{width:20px;text-align:center;font-size:16px}.nav-sep{height:1px;background:var(--line);margin:16px 8px}
+.side-bottom{padding:14px 18px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);line-height:1.6}
+.main{min-width:0;display:flex;flex-direction:column;overflow:hidden}
+.topbar{height:60px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;flex-shrink:0}
+.crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--ink)}
+.top-actions{display:flex;align-items:center;gap:12px;font-size:12px;color:#536052}
+.status{display:flex;align-items:center;gap:7px;background:#edf8ed;color:#176b32;padding:7px 10px;border-radius:20px;font-weight:700}
+.dot{width:7px;height:7px;border-radius:50%;background:#22a447}
+.avatar{width:30px;height:30px;border-radius:50%;background:#e4eee1;color:var(--green);display:grid;place-items:center;font-weight:800}
+.frame-wrap{flex:1;min-height:0;background:var(--bg);position:relative}
+iframe{width:100%;height:100%;border:0;display:block;background:var(--bg)}
+.mobile-head,.mobile-bottom{display:none}
+@media(max-width:760px){
+ .app{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 68px;padding:0;background:var(--bg)}
+ .sidebar{display:none}
+ .mobile-head{display:flex;height:62px;flex-shrink:0;background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;align-items:center;gap:10px}
+ .mobile-head strong{font-size:15px}
+ .mobile-head .store-status{margin-left:auto;width:8px;height:8px;border-radius:50%;background:#22a447;box-shadow:0 0 0 4px #e6f5e8}
+ .main{min-height:0;grid-row:1}
+ .topbar{display:none}
+ .frame-wrap{border-radius:0}
+ .mobile-bottom{display:grid;grid-row:2;background:rgba(255,255,255,.97);border-top:1px solid var(--line);grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom));height:68px;height:calc(68px + env(safe-area-inset-bottom));z-index:40}
+ .mobile-bottom button{appearance:none;border:0;background:transparent;color:#7a8478;border-radius:10px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:inherit;font-size:10px;font-weight:700;padding:4px 2px}
+ .mobile-bottom button .nav-icon{font-size:20px;line-height:1}
+ .mobile-bottom button.active{color:var(--green);background:#edf6ec}
+ .mobile-bottom button.more-trigger{color:#7a8478}
+}
+</style>
+</head>
+<body>
+<div class="app">
+ <aside class="sidebar">
+  <div class="brand"><div class="logo">🌿</div><div><strong>FreshMart POS</strong><small>Retail billing system</small></div></div>
+  <nav class="nav" aria-label="Main navigation">
+   <div class="nav-label">Workspace</div>
+   <a href="dashboard/Dashboard.html" data-page="dashboard/Dashboard.html" class="active"><span class="ico">▦</span>Dashboard</a>
+   <a href="billing/Billing.html" data-page="billing/Billing.html"><span class="ico">🧾</span>Billing</a>
+   <div class="nav-sep"></div>
+   <div class="nav-label">Inventory &amp; masters</div>
+   <a href="items/ItemMaster.html" data-page="items/ItemMaster.html"><span class="ico">▤</span>Item Master</a>
+   <a href="masters/Masters.html" data-page="masters/Masters.html"><span class="ico">▦</span>Masters</a>
+   <a href="rate-master/RateMaster.html" data-page="rate-master/RateMaster.html"><span class="ico">₹</span>Rate Master</a>
+   <a href="weight-master/WeightMaster.html" data-page="weight-master/WeightMaster.html"><span class="ico">⚖</span>Weight Master</a>
+   <div class="nav-sep"></div>
+   <div class="nav-label">Configuration</div>
+   <a href="receipt-preview/ReceiptPreview.html" data-page="receipt-preview/ReceiptPreview.html"><span class="ico">▧</span>Receipt Preview</a>
+   <a href="settings/Settings.html" data-page="settings/Settings.html"><span class="ico">⚙</span>Settings</a>
+  </nav>
+  <div class="side-bottom">FreshMart POS Prototype<br>Offline UI preview · Sample data</div>
+ </aside>
+ <section class="main">
+  <div class="mobile-head"><div class="logo">🌿</div><strong>FreshMart POS</strong><span class="store-status" aria-label="Store online"></span></div>
+  <header class="topbar"><div class="crumb">FreshMart / <b id="currentPage">Dashboard</b></div>
+   <div class="top-actions"><span class="status"><i class="dot"></i> Prototype mode</span><span>Admin</span><span class="avatar">A</span></div>
+  </header>
+  <div class="frame-wrap"><iframe id="screen" title="FreshMart POS screen" src="dashboard/Dashboard.html"></iframe></div>
+ </section>
+ <nav class="mobile-bottom" aria-label="Mobile navigation">
+  <button type="button" data-page="dashboard/Dashboard.html" class="active"><span class="nav-icon">▦</span><span>Home</span></button>
+  <button type="button" data-page="billing/Billing.html"><span class="nav-icon">▣</span><span>Billing</span></button>
+  <button type="button" data-page="items/ItemMaster.html"><span class="nav-icon">▤</span><span>Items</span></button>
+  <button type="button" data-page="masters/Masters.html"><span class="nav-icon">⌘</span><span>Masters</span></button>
+  <button type="button" data-page="settings/Settings.html"><span class="nav-icon">⚙</span><span>Settings</span></button>
+ </nav>
+</div>
+<script>
+const frame=document.getElementById('screen');
+const links=[...document.querySelectorAll('.nav a[data-page]')];
+const mobileLinks=[...document.querySelectorAll('.mobile-bottom button[data-page]')];
+const names={
+'dashboard/Dashboard.html':'Dashboard','billing/Billing.html':'Billing','items/ItemMaster.html':'Item Master',
+'masters/Masters.html':'Masters','rate-master/RateMaster.html':'Rate Master',
+'weight-master/WeightMaster.html':'Weight Master','receipt-preview/ReceiptPreview.html':'Receipt Preview',
+'settings/Settings.html':'Settings'
+};
+function navigate(path,update=true){
+ if(!names[path]) return;
+ frame.src=path;
+ links.forEach(a=>a.classList.toggle('active',a.dataset.page===path));
+ mobileLinks.forEach(a=>a.classList.toggle('active',a.dataset.page===path));
+ document.getElementById('currentPage').textContent=names[path];
+ if(update) history.replaceState({path},'',`#${path}`);
+}
+links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();navigate(a.dataset.page)}));
+mobileLinks.forEach(a=>a.addEventListener('click',()=>navigate(a.dataset.page)));
+window.addEventListener('hashchange',()=>{const p=location.hash.slice(1);if(names[p])navigate(p,false)});
+const initial=location.hash.slice(1);if(names[initial])navigate(initial,false);
+</script>
+</body>
+</html>

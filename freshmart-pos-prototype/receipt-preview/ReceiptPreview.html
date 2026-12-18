@@ -1,0 +1,389 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Receipt Design &amp; Preview — FreshMart POS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2500a12975a1fd81===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#00652C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#15803D',
+        'light-on-primary-container': '#D3FFD5',
+        'light-secondary': '#436648',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C4EDC6',
+        'light-on-secondary-container': '#14371D',
+        'light-tertiary': '#97344A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B64C62',
+        'light-on-tertiary-container': '#FFF1F1',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6FBF2',
+        'light-on-background': '#181D17',
+        'light-surface': '#F6FBF2',
+        'light-surface-dim': '#D6DCD3',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F5EC',
+        'light-surface-container': '#EAEFE6',
+        'light-surface-container-high': '#E4EAE1',
+        'light-surface-container-highest': '#DFE4DB',
+        'light-on-surface': '#181D17',
+        'light-surface-variant': '#DAE6D7',
+        'light-on-surface-variant': '#3F493F',
+        'light-outline': '#6F7A6E',
+        'light-outline-variant': '#BECABC',
+        'light-inverse-surface': '#2C322C',
+        'light-inverse-on-surface': '#EDF2E9',
+        'light-inverse-primary': '#79DB8D',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#79DB8D',
+        'dark-on-primary': '#003916',
+        'dark-primary-container': '#15803D',
+        'dark-on-primary-container': '#D3FFD5',
+        'dark-secondary': '#A9D0AB',
+        'dark-on-secondary': '#14371D',
+        'dark-secondary-container': '#2E5134',
+        'dark-on-secondary-container': '#9BC29D',
+        'dark-tertiary': '#FFB2BD',
+        'dark-on-tertiary': '#630A25',
+        'dark-tertiary-container': '#B64C62',
+        'dark-on-tertiary-container': '#FFF1F1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F1510',
+        'dark-on-background': '#DFE4DB',
+        'dark-surface': '#0F1510',
+        'dark-surface-dim': '#0F1510',
+        'dark-surface-bright': '#353B34',
+        'dark-surface-container-lowest': '#0A0F0A',
+        'dark-surface-container-low': '#181D17',
+        'dark-surface-container': '#1B211B',
+        'dark-surface-container-high': '#262B26',
+        'dark-surface-container-highest': '#313630',
+        'dark-on-surface': '#DFE4DB',
+        'dark-surface-variant': '#3F493F',
+        'dark-on-surface-variant': '#BECABC',
+        'dark-outline': '#889487',
+        'dark-outline-variant': '#3F493F',
+        'dark-inverse-surface': '#DFE4DB',
+        'dark-inverse-on-surface': '#2C322C',
+        'dark-inverse-primary': '#006D30',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Contextual Top App Bar -->
+  <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+    <div class="flex items-center gap-gutter-sm">
+      <a href="../billing/Billing.html" aria-label="Back to Billing" class="w-11 h-11 rounded bg-light-surface-container-low text-light-on-surface flex items-center justify-center hover:bg-light-surface-container-high">
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+      </a>
+      <div>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Receipt Preview</h1>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">58mm / 80mm thermal layout</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-gutter-xs bg-light-surface-container-low p-gutter-xs rounded border border-light-outline-variant">
+      <button id="w-58" type="button" class="px-gutter-sm py-gutter-xs rounded bg-light-primary text-light-on-primary font-mono text-mono-sm">58mm</button>
+      <button id="w-80" type="button" class="px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant font-mono text-mono-sm">80mm</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 px-page-margin py-gutter-lg pb-24 flex flex-col gap-gutter-xl max-w-md w-full mx-auto">
+
+    <!-- Action Feedback Banner -->
+    <div id="action-toast" role="status" hidden class="bg-success-container text-on-success-container border border-light-outline-variant rounded-md px-gutter-lg py-gutter-md flex items-center gap-gutter-sm">
+      <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+      <span id="action-toast-text" data-design-text-token="body-md" class="font-body text-body-md">Sent to thermal printer.</span>
+    </div>
+
+    <!-- Thermal Receipt Paper Preview -->
+    <section aria-label="Thermal Receipt Preview" class="flex justify-center">
+      <article id="receipt-paper" class="w-72 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-sm font-mono text-light-on-surface">
+        <!-- Shop Header -->
+        <div class="flex flex-col items-center text-center gap-gutter-xs pb-gutter-sm border-b border-dashed border-light-outline-variant">
+          <img id="prev-logo" src="https://lh3.googleusercontent.com/aida/ALJJyrBmLgHaKrbWe3IoFGuKYlREWqqAIVkfpWi_Xsn__hkvIFNbON8rbAQsBAbCK-Heb_r68mggp-fkpJdVvoIhvRDd17m4nuyfaQGwSwRpLwJqYMnB4FVYDEEvoYgXApughPI8iJ6C88Baj83u9dGqljdnJosqNV5NkayDq3_sprT4kMfomplNdmovZkyvdwgkxHsS3WCKADfTxePw13vPpV2n7a1GSM8Ircap6JtCPLdIM9Nstg" alt="Shop logo" class="w-12 h-12 rounded object-cover border border-light-outline-variant" data-stitch-original-src="3d02d311d4c3ad8e===../../images/shop_logo.jpg">
+          <h2 id="prev-shop-name" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">FreshMart Grocers</h2>
+          <p id="prev-address" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">42 Market Road, Sector 4, Bengaluru</p>
+          <p id="prev-phone" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Mob: +91 98450 12345</p>
+          <p id="prev-header-msg" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">TAX INVOICE / CASH MEMO</p>
+        </div>
+
+        <!-- Bill Metadata -->
+        <div class="flex items-center justify-between text-mono-sm text-light-on-surface-variant pb-gutter-sm border-b border-dashed border-light-outline-variant tabular-nums">
+          <span id="prev-bill-no">#BILL-1039</span>
+          <span id="prev-date">18 Dec 2026</span>
+        </div>
+
+        <!-- Items Table -->
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-dashed border-light-outline-variant text-mono-sm text-light-on-surface-variant">
+              <th scope="col" class="py-gutter-xs font-medium">Item</th>
+              <th scope="col" class="py-gutter-xs text-right font-medium">Qty</th>
+              <th scope="col" class="py-gutter-xs text-right font-medium">Rate</th>
+              <th scope="col" class="py-gutter-xs text-right font-medium">Amt</th>
+            </tr>
+          </thead>
+          <tbody id="prev-items" class="divide-y divide-dashed divide-light-outline-variant text-mono-sm tabular-nums">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+
+        <!-- Totals -->
+        <div class="pt-gutter-sm border-t border-dashed border-light-outline-variant flex flex-col gap-gutter-xs tabular-nums">
+          <div class="flex justify-between text-mono-sm text-light-on-surface-variant">
+            <span>Subtotal</span>
+            <span id="prev-subtotal">₹450.00</span>
+          </div>
+          <div class="flex justify-between text-mono-sm text-light-on-surface-variant">
+            <span>Discount</span>
+            <span id="prev-discount">-₹0.00</span>
+          </div>
+          <div class="flex justify-between text-mono-md font-bold text-light-on-surface pt-gutter-xs border-t border-dashed border-light-outline-variant">
+            <span>GRAND TOTAL</span>
+            <span id="prev-grand">₹450.00</span>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="pt-gutter-sm border-t border-dashed border-light-outline-variant text-center">
+          <p id="prev-footer-msg" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Thank you! Visit FreshMart again.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Print & Share Actions -->
+    <section aria-label="Receipt Actions" class="grid grid-cols-2 gap-gutter-md">
+      <button id="print-btn" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="min-h-[48px] px-gutter-md rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center gap-gutter-xs hover:bg-light-primary-container">
+        <span class="material-symbols-outlined" aria-hidden="true">print</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Print Receipt</span>
+      </button>
+
+      <button id="share-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="min-h-[48px] px-gutter-md rounded bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center gap-gutter-xs hover:opacity-90">
+        <span class="material-symbols-outlined" aria-hidden="true">share</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Share PDF / Img</span>
+      </button>
+    </section>
+
+    <!-- Customize Receipt Details -->
+    <section aria-label="Customize Receipt" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+      <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Customize Receipt</h2>
+
+      <label class="flex items-center justify-between gap-gutter-md">
+        <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Show Shop Logo</span>
+        <input id="c-show-logo" type="checkbox" checked class="w-5 h-5 rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+      </label>
+
+      <label class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Shop Name</span>
+        <input id="c-name" type="text" value="FreshMart Grocers" class="min-h-[44px] px-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+      </label>
+
+      <label class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Shop Address</span>
+        <input id="c-address" type="text" value="42 Market Road, Sector 4, Bengaluru" class="min-h-[44px] px-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+      </label>
+
+      <label class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Mobile Number</span>
+        <input id="c-phone" type="tel" value="+91 98450 12345" class="min-h-[44px] px-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+      </label>
+
+      <label class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Receipt Header</span>
+        <input id="c-header" type="text" value="TAX INVOICE / CASH MEMO" class="min-h-[44px] px-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+      </label>
+
+      <label class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Receipt Footer</span>
+        <input id="c-footer" type="text" value="Thank you! Visit FreshMart again." class="min-h-[44px] px-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+      </label>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const DEFAULT_BILL = {
+        billNo: 'BILL-1039',
+        date: '18 Dec 2026',
+        items: [
+          { name: 'Basmati Rice', qty: 2, unit: 'kg', rate: 95 },
+          { name: 'Milk', qty: 2, unit: 'L', rate: 56 },
+          { name: 'Toor Dal', qty: 1, unit: 'kg', rate: 148 }
+        ],
+        subtotal: 450,
+        discount: 0,
+        grandTotal: 450
+      };
+
+      let bill = DEFAULT_BILL;
+      try {
+        const storedBill = JSON.parse(localStorage.getItem('fm_last_bill') || 'null');
+        if (storedBill && Array.isArray(storedBill.items) && storedBill.items.length > 0) bill = storedBill;
+      } catch (e) {}
+
+      document.getElementById('prev-bill-no').textContent = '#' + bill.billNo;
+      document.getElementById('prev-date').textContent = bill.date;
+
+      const tbody = document.getElementById('prev-items');
+      tbody.innerHTML = '';
+      bill.items.forEach(it => {
+        const amt = Number(it.rate) * Number(it.qty);
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="py-gutter-xs pr-gutter-xs">${it.name}</td>
+          <td class="py-gutter-xs text-right">${it.qty}${it.unit}</td>
+          <td class="py-gutter-xs text-right">₹${Number(it.rate).toFixed(0)}</td>
+          <td class="py-gutter-xs text-right">₹${amt.toFixed(2)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('prev-subtotal').textContent = '₹' + Number(bill.subtotal).toFixed(2);
+      document.getElementById('prev-discount').textContent = '-₹' + Number(bill.discount).toFixed(2);
+      document.getElementById('prev-grand').textContent = '₹' + Number(bill.grandTotal).toFixed(2);
+
+      // Live customization bindings
+      const paper = document.getElementById('receipt-paper');
+      const w58 = document.getElementById('w-58');
+      const w80 = document.getElementById('w-80');
+
+      w58.addEventListener('click', () => {
+        paper.classList.remove('w-full');
+        paper.classList.add('w-72');
+        w58.className = 'px-gutter-sm py-gutter-xs rounded bg-light-primary text-light-on-primary font-mono text-mono-sm';
+        w80.className = 'px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant font-mono text-mono-sm';
+      });
+      w80.addEventListener('click', () => {
+        paper.classList.remove('w-72');
+        paper.classList.add('w-full');
+        w80.className = 'px-gutter-sm py-gutter-xs rounded bg-light-primary text-light-on-primary font-mono text-mono-sm';
+        w58.className = 'px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant font-mono text-mono-sm';
+      });
+
+      document.getElementById('c-show-logo').addEventListener('change', (e) => {
+        document.getElementById('prev-logo').hidden = !e.target.checked;
+      });
+      document.getElementById('c-name').addEventListener('input', (e) => {
+        document.getElementById('prev-shop-name').textContent = e.target.value || 'FreshMart Grocers';
+      });
+      document.getElementById('c-address').addEventListener('input', (e) => {
+        document.getElementById('prev-address').textContent = e.target.value || '';
+      });
+      document.getElementById('c-phone').addEventListener('input', (e) => {
+        document.getElementById('prev-phone').textContent = 'Mob: ' + (e.target.value || '');
+      });
+      document.getElementById('c-header').addEventListener('input', (e) => {
+        document.getElementById('prev-header-msg').textContent = e.target.value || '';
+      });
+      document.getElementById('c-footer').addEventListener('input', (e) => {
+        document.getElementById('prev-footer-msg').textContent = e.target.value || '';
+      });
+
+      const toast = document.getElementById('action-toast');
+      const toastText = document.getElementById('action-toast-text');
+      document.getElementById('print-btn').addEventListener('click', () => {
+        toastText.textContent = 'Receipt #' + bill.billNo + ' sent to Bluetooth thermal printer.';
+        toast.hidden = false;
+      });
+      document.getElementById('share-btn').addEventListener('click', () => {
+        toastText.textContent = 'Receipt #' + bill.billNo + ' prepared as PDF/Image for sharing.';
+        toast.hidden = false;
+      });
+    })();
+  </script>
+
+
+</body></html>
