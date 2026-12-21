@@ -2,6 +2,7 @@
   const nativeGetItem = Storage.prototype.getItem;
   const nativeSetItem = Storage.prototype.setItem;
   let writeQueue = Promise.resolve();
+  let remotePersistenceAvailable = false;
 
   function showPersistenceError(error) {
     if (!document.body) {
@@ -22,7 +23,9 @@
   async function initialize() {
     try {
       const response = await fetch('/api/state');
+      if (response.status === 404) return;
       if (!response.ok) throw new Error(`Could not load saved data (HTTP ${response.status})`);
+      remotePersistenceAvailable = true;
       let state = await response.json();
 
       if (Object.keys(state).length === 0) {
@@ -55,7 +58,7 @@
 
   Storage.prototype.setItem = function (key, value) {
     nativeSetItem.call(this, key, value);
-    if (this !== localStorage || !/^fm_[a-z_]+$/.test(String(key))) return;
+    if (!remotePersistenceAvailable || this !== localStorage || !/^fm_[a-z_]+$/.test(String(key))) return;
     const serializedValue = String(value);
     writeQueue = writeQueue.then(async () => {
       const response = await fetch(`/api/state/${encodeURIComponent(key)}`, {

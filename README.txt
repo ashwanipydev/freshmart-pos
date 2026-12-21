@@ -9,6 +9,8 @@ How to run:
 Application data is stored as readable JSON in `data/freshmart.json`. Data saved
 by the previous browser-only prototype is imported the first time the app runs
 with an empty data file. Back up this file to preserve your data.
+On static hosting such as GitHub Pages, the app uses browser storage instead;
+run `npm start` to save data in the JSON file.
 
 Included screens:
 - Dashboard
