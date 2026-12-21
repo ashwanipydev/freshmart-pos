@@ -2,9 +2,9 @@
   "name": "freshmart-pos",
   "version": "1.0.0",
   "private": true,
-  "description": "FreshMart POS prototype with SQLite persistence",
+  "description": "FreshMart POS prototype with JSON file persistence",
   "engines": {
-    "node": ">=24"
+    "node": ">=18"
   },
   "scripts": {
     "start": "node server.js",

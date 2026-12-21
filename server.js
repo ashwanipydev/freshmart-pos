@@ -1,7 +1,7 @@
 const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
-const { DatabaseSync } = require('node:sqlite');
+const { randomUUID } = require('node:crypto');
 
 const ROOT = __dirname;
 const MAX_BODY_BYTES = 1024 * 1024;
@@ -54,25 +54,41 @@ function isValidStateEntry(key, value) {
   }
 }
 
-function createServer({ databasePath = path.join(ROOT, 'data', 'freshmart.sqlite'), root = ROOT } = {}) {
-  fs.mkdirSync(path.dirname(databasePath), { recursive: true });
-  const database = new DatabaseSync(databasePath);
-  database.exec(`
-    CREATE TABLE IF NOT EXISTS app_state (
-      key TEXT PRIMARY KEY,
-      value TEXT NOT NULL,
-      updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-    )
-  `);
-  const selectState = database.prepare('SELECT key, value FROM app_state');
-  const saveState = database.prepare(`
-    INSERT INTO app_state (key, value, updated_at)
-    VALUES (?, ?, CURRENT_TIMESTAMP)
-    ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at
-  `);
+function createServer({ dataFilePath = path.join(ROOT, 'data', 'freshmart.json'), root = ROOT } = {}) {
+  fs.mkdirSync(path.dirname(dataFilePath), { recursive: true });
 
   function getState() {
-    return Object.fromEntries(selectState.all().map(row => [row.key, row.value]));
+    let storedState;
+    try {
+      storedState = JSON.parse(fs.readFileSync(dataFilePath, 'utf8'));
+    } catch (error) {
+      if (error.code === 'ENOENT') return {};
+      throw error;
+    }
+    if (!storedState || typeof storedState !== 'object' || Array.isArray(storedState)) {
+      throw new Error('Stored application data must be a JSON object.');
+    }
+    return Object.fromEntries(
+      Object.entries(storedState).map(([key, value]) => [key, JSON.stringify(value)])
+    );
+  }
+
+  function saveState(state) {
+    const storedState = Object.fromEntries(
+      Object.entries(state).map(([key, value]) => [key, JSON.parse(value)])
+    );
+    const temporaryPath = `${dataFilePath}.${randomUUID()}.tmp`;
+    try {
+      fs.writeFileSync(temporaryPath, `${JSON.stringify(storedState, null, 2)}\n`, 'utf8');
+      fs.renameSync(temporaryPath, dataFilePath);
+    } catch (error) {
+      try {
+        fs.unlinkSync(temporaryPath);
+      } catch (cleanupError) {
+        if (cleanupError.code !== 'ENOENT') throw cleanupError;
+      }
+      throw error;
+    }
   }
 
   async function handleRequest(request, response) {
@@ -87,15 +103,9 @@ function createServer({ databasePath = path.join(ROOT, 'data', 'freshmart.sqlite
           Object.entries(state).some(([key, value]) => !isValidStateEntry(key, value))) {
         return sendJson(response, 400, { error: 'State must contain valid FreshMart JSON values.' });
       }
-      if (selectState.all().length === 0) {
-        database.exec('BEGIN');
-        try {
-          for (const [key, value] of Object.entries(state)) saveState.run(key, value);
-          database.exec('COMMIT');
-        } catch (error) {
-          database.exec('ROLLBACK');
-          throw error;
-        }
+      const currentState = getState();
+      if (Object.keys(currentState).length === 0 && Object.keys(state).length > 0) {
+        saveState(state);
       }
       return sendJson(response, 200, getState());
     }
@@ -107,7 +117,7 @@ function createServer({ databasePath = path.join(ROOT, 'data', 'freshmart.sqlite
       if (!body || !isValidStateEntry(key, body.value)) {
         return sendJson(response, 400, { error: 'Provide a valid FreshMart state key and JSON value.' });
       }
-      saveState.run(key, body.value);
+      saveState({ ...getState(), [key]: body.value });
       return sendJson(response, 200, { saved: true });
     }
 
@@ -156,7 +166,6 @@ function createServer({ databasePath = path.join(ROOT, 'data', 'freshmart.sqlite
     close() {
       return new Promise((resolve, reject) => {
         server.close(error => {
-          database.close();
           if (error) reject(error);
           else resolve();
         });
@@ -168,7 +177,7 @@ function createServer({ databasePath = path.join(ROOT, 'data', 'freshmart.sqlite
 if (require.main === module) {
   const port = Number(process.env.PORT || 3000);
   const app = createServer({
-    databasePath: process.env.DATABASE_PATH || path.join(ROOT, 'data', 'freshmart.sqlite')
+    dataFilePath: process.env.DATA_FILE || path.join(ROOT, 'data', 'freshmart.json')
   });
   app.server.listen(port, '127.0.0.1', () => {
     const address = app.server.address();

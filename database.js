@@ -3,20 +3,20 @@
   const nativeSetItem = Storage.prototype.setItem;
   let writeQueue = Promise.resolve();
 
-  function showDatabaseError(error) {
+  function showPersistenceError(error) {
     if (!document.body) {
-      document.addEventListener('DOMContentLoaded', () => showDatabaseError(error), { once: true });
+      document.addEventListener('DOMContentLoaded', () => showPersistenceError(error), { once: true });
       return;
     }
-    let notice = document.getElementById('database-error');
+    let notice = document.getElementById('persistence-error');
     if (!notice) {
       notice = document.createElement('div');
-      notice.id = 'database-error';
+      notice.id = 'persistence-error';
       notice.setAttribute('role', 'alert');
       notice.style.cssText = 'position:fixed;z-index:9999;inset:auto 12px 12px 12px;padding:12px 16px;background:#7f1d1d;color:#fff;border-radius:8px;font:14px system-ui,sans-serif;box-shadow:0 2px 12px #0004';
       document.body.appendChild(notice);
     }
-    notice.textContent = `SQLite persistence error: ${error.message}. Make sure the app is running with npm start.`;
+    notice.textContent = `Data persistence error: ${error.message}. Make sure the app is running with npm start.`;
   }
 
   async function initialize() {
@@ -49,7 +49,7 @@
         nativeSetItem.call(localStorage, key, value);
       }
     } catch (error) {
-      showDatabaseError(error);
+      showPersistenceError(error);
     }
   }
 
@@ -68,7 +68,7 @@
         const result = await response.json();
         throw new Error(result.error || `Could not save data (HTTP ${response.status})`);
       }
-    }).catch(showDatabaseError);
+    }).catch(showPersistenceError);
   };
 
   window.fmDatabaseReady = initialize();
