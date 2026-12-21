@@ -71,5 +71,5 @@
     }).catch(showPersistenceError);
   };
 
-  window.fmDatabaseReady = initialize();
+  window.fmStorageReady = initialize();
 })();
