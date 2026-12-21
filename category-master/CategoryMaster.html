@@ -43,7 +43,6 @@
   <style>
     [hidden] { display: none !important; }
   </style>
-  <script src="../storage.js"></script>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body min-h-screen flex flex-col">
   <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-4 py-3 flex items-center justify-between gap-3">
@@ -125,7 +124,6 @@
   </dialog>
 
   <script>
-    window.fmStorageReady.then(() => {
     (function () {
       const DEFAULT_CATEGORIES = [
         { id: 'CAT-GRAINS', name: 'Grains', desc: 'Rice, flour and grains', status: 'Active' },
@@ -277,7 +275,6 @@
       searchEl.addEventListener('input', render);
       render();
     })();
-    });
   </script>
 </body>
 </html>

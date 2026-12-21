@@ -158,7 +158,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
   </style>
-  <script src="../storage.js"></script>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body min-h-screen flex flex-col">
 
@@ -295,7 +294,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </main>
 
   <script>
-    window.fmStorageReady.then(() => {
     (function () {
       const DEFAULT_BILL = {
         billNo: 'BILL-1039',
@@ -385,7 +383,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         toast.hidden = false;
       });
     })();
-    });
   </script>
 
 
